@@ -4,6 +4,7 @@ import os
 
 if "PYOPENGL_PLATFORM" not in os.environ:
     os.environ["PYOPENGL_PLATFORM"] = "egl"
+os.environ.pop("PYOPENGL_PLATFORM", None)  # in wnidows we need to remove this env var to avoid errors
 from typing import List, Optional
 
 import cv2
