@@ -228,7 +228,9 @@ def main():
     # ------------------------------------------------------------------
     for orig_idx, file_path in selected:
         suffix = f"{orig_idx:05d}"
-        print(f"[{suffix}] Processing: {file_path}")
+        current_i = orig_idx - start + 1
+        total_i = end - start + 1
+        print(f"[{suffix}] Processing: {file_path} ({current_i}/{total_i})")
 
         img_bgr = cv2.imread(file_path)
         if img_bgr is None:

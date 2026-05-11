@@ -1,7 +1,7 @@
 """
 BodyMimic SAM-3D-Body – Tkinter UI
 Wraps bodymimic-sam3d.py and persists widget values across sessions.
-Settings are saved to bodymimic-sam3d-ui-settings.json next to this script.
+Settings are saved under the user's home directory in bodymimic/.
 """
 
 import os
@@ -17,7 +17,8 @@ from tkinter import ttk, filedialog, scrolledtext
 # ---------------------------------------------------------------------------
 _HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT_PATH = os.path.join(_HERE, "bodymimic-sam3d.py")
-SETTINGS_FILE = os.path.join(_HERE, "bodymimic-sam3d-ui-settings.json")
+SETTINGS_DIR = os.path.join(os.path.expanduser("~"), "bodymimic")
+SETTINGS_FILE = os.path.join(SETTINGS_DIR, "bodymimic-sam3d-ui-settings.json")
 
 DEFAULT_SETTINGS = {
     "input": "",
@@ -51,6 +52,7 @@ def load_settings() -> dict:
 
 def save_settings(settings: dict) -> None:
     try:
+        os.makedirs(SETTINGS_DIR, exist_ok=True)
         with open(SETTINGS_FILE, "w") as f:
             json.dump(settings, f, indent=2)
     except Exception as exc:
